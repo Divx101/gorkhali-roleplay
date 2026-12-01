@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gorkhali RP — The Syndicate Codex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080b;
+      --bg-panel: #0e1117;
+      --bg-card: #131720;
+      --bg-hover: #191f2c;
+      --text: #edf0f7;
+      --muted: #949eb3;
+      --crimson: #e11d48;
+      --crimson-glow: rgba(225, 29, 72, 0.25);
+      --electric: #2563eb;
+      --electric-soft: rgba(37, 99, 235, 0.16);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.12);
+      --border: #222836;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(225, 29, 72, 0.13), transparent 42%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Status Bar */
+    .topbar {
+      background: rgba(7, 8, 11, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      background: #000;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+      min-width: 200px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px var(--crimson-glow);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #121620 0%, #0b0d12 100%);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--crimson);
+      border-radius: 16px;
+      padding: 34px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "SYNDICATE";
+      position: absolute;
+      right: -12px;
+      bottom: -18px;
+      font-family: 'Cinzel', serif;
+      font-size: 5.5rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.025);
+      pointer-events: none;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-logo-box {
+      width: 185px;
+      height: 185px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #050608;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(37, 99, 235, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-crimson {
+      background: rgba(225, 29, 72, 0.15);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.4);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+    }
+
+    .badge-blue {
+      background: var(--electric-soft);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin: 0 0 6px;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .subtitle span {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    blockquote {
+      position: relative;
+      z-index: 1;
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--crimson);
+      background: rgba(225, 29, 72, 0.06);
+      color: #f1f5f9;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 15px;
+    }
+
+    /* Chapter Nav */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 26px;
+    }
+
+    nav a {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.12);
+      transform: translateY(-1px);
+    }
+
+    /* Rule Cards */
+    section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      transition: border-left-color 0.2s ease, transform 0.2s ease;
+    }
+
+    section:hover {
+      border-left-color: var(--crimson);
+    }
+
+    section.danger-zone {
+      border-left-color: var(--crimson);
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.07) 0%, var(--bg-card) 100%);
+    }
+
+    .ch-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fb7185;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 0.98rem;
+      color: #facc15;
+      letter-spacing: 0.02em;
+    }
+
+    p { margin: 0 0 10px; color: #dbe2ef; }
+
+    ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 7px;
+      color: #dbe2ef;
+    }
+
+    li strong {
+      color: #fff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #0d1017;
+      color: #facc15;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 36px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      opacity: 0.9;
+    }
+
+    @media (max-width: 640px) {
+      .hero-logo-box {
+        width: 100%;
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <img src="logo.jpg" alt="Gorkhali Roleplay Logo" class="topbar-logo">
+        <span class="status-dot"></span>
+        GORKHALI RP // SYNDICATE CODEX
+      </div>
+      <div class="search-box">
+        <input type="text" id="ruleSearch" placeholder="Search rules (e.g. cooldown, 6-man, POV, war)..." aria-label="Search rules">
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="badges">
+            <span class="badge badge-blue">Gorkhali Roleplay</span>
+            <span class="badge badge-crimson">Official Gang Rulebook</span>
+            <span class="badge badge-gold">Syndicate Command</span>
+          </div>
+          <h1>The Syndicate Codex</h1>
+          <p class="subtitle">The Official Gang &amp; Criminal Roleplay Rulebook — Compiled by <span>DivX</span></p>
+        </div>
+        <div class="hero-logo-box">
+          <img src="logo.jpg" alt="Gorkhali Roleplay Official Logo">
+        </div>
+      </div>
+      <blockquote>“Gang RP isn't for everyone—only for those who can take an L and turn it into a storyline.”</blockquote>
+    </div>
+
+    <nav aria-label="Rulebook Navigation">
+      <a href="#ch0">00. Creed</a>
+      <a href="#ch1">01. Establishing</a>
+      <a href="#ch2">02. Membership</a>
+      <a href="#ch3">03. Beef</a>
+      <a href="#ch4">04. Combat</a>
+      <a href="#ch5">05. Conduct</a>
+      <a href="#ch6">06. Turf &amp; ID</a>
+      <a href="#ch7">07. Gang War</a>
+      <a href="#ch8">08. Turf Fights</a>
+      <a href="#ch9">09. Expectations</a>
+      <a href="#ch10">10. Initiation</a>
+      <a href="#ch11">11. Recording</a>
+      <a href="#ch12">12. Disbandment</a>
+      <a href="#appendix">Quick Ref</a>
+    </nav>
+
+    <div id="noResults" class="no-results">No matching rules found. Try another keyword.</div>
+
+    <section id="ch0" class="rule-section">
+      <span class="ch-label">Chapter 00</span>
+      <h2>Introduction: The Streets Don't Forgive</h2>
+      <p>Gang RP is a privilege, not a right. The streets of Gorkhali RP belong to criminals who roleplay with depth, consequence, and storyline. If you cannot handle losing, if you cry in tickets, or if your ego is louder than your RP, this life is not for you.</p>
+      <h3>Core Creed of the Streets</h3>
+      <ul>
+        <li><strong>DON'T BE SOFT.</strong> Accept losses and setbacks as fuel for better storytelling.</li>
+        <li><strong>DON'T BE PETTY.</strong> Keep conflicts grounded in genuine narrative cause.</li>
+        <li><strong>DON'T RULEPLAY TO AVOID TAKING AN L.</strong> Your character is not the biggest villain alive—play realistically and create stories, not stat sheets.</li>
+        <li><strong>STAFF AUTHORITY:</strong> Gang Staff may revoke your gang whitelist at any time if roleplay standards drop.</li>
+      </ul>
+    </section>
+
+    <section id="ch1" class="rule-section">
+      <span class="ch-label">Chapter 01</span>
+      <h2>Establishing a Gang</h2>
+      <h3>1.0 Becoming an Official Crew</h3>
+      <ul>
+        <li>All gangs must begin by submitting an official Gorkhali RP Gang Application.</li>
+        <li><strong>Roster Requirement:</strong> Must consist of an OG + 6 active members for at least 30 days.</li>
+        <li><strong>Pre-Approval Restriction:</strong> Crews cannot claim gang colors, hold turf, or operate officially as a gang before approval. Violations result in warnings, suspensions, or forced disbandment.</li>
+        <li><strong>Approved Leadership Responsibilities:</strong> Leadership must join the Gorkhali RP Discord, provide their gang's Discord server link, and grant Gang Staff oversight permissions.</li>
+        <li><strong>Application Evaluation Criteria:</strong> Staff verify that your crew provides quality RP, adds value/lore/conflict to the city, maintains accountable leadership, and upholds the criminal ecosystem.</li>
+      </ul>
+      <h3>1.1 Gang Progression (The Syndicate Ladder)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Progression Tier</th>
+              <th>Operational Status</th>
+              <th>Privileges &amp; Expectations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Proving Grounds</strong> (Trial Phase)</td>
+              <td>Heavy staff monitoring</td>
+              <td>Low-quality RP or targeted harassment results in instant disbandment.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Establishment</strong> (Intermediate Phase)</td>
+              <td>Proven stability &amp; activity</td>
+              <td>Gun plug access becomes possible; expected to consistently meet server RP standards.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Syndicate Status</strong> (Official Gang)</td>
+              <td>Full recognition &amp; autonomy</td>
+              <td>Unlocks custom clothing, gang flags, gang sprays, and deeper criminal RP routes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>1.2 Requesting Items, Clothing &amp; RP Routes</h3>
+      <ul>
+        <li>Only official Syndicate-status gangs may request custom clothing, flags, specialized items, or RP routes.</li>
+        <li>All requests must be reasonable, fit the server's lore/economy, enhance criminal RP, and be submitted exclusively by the OG or Right Hand.</li>
+      </ul>
+    </section>
+
+    <section id="ch2" class="rule-section">
+      <span class="ch-label">Chapter 02</span>
+      <h2>Gang Membership Rules</h2>
+      <h3>2.0 Member Limits &amp; Hangarounds</h3>
+      <ul>
+        <li><strong>Roster Cap:</strong> Maximum of 15 official made members per gang.</li>
+        <li><strong>Hangarounds:</strong> Do not count toward the 15-member cap, cannot participate in active fights, and must be formally 'bled in' before joining any gang beef.</li>
+        <li><strong>Management Notification:</strong> Once a gang reaches 8 official members, leadership must notify Gang Management.</li>
+      </ul>
+      <h3>2.1 New Player Cooldown</h3>
+      <ul>
+        <li>New players—as well as players returning after a permanent ban—cannot join any gang for 14 days.</li>
+      </ul>
+      <h3>2.2 Gang Swapping &amp; Cooldowns</h3>
+      <ul>
+        <li>No gang hopping, switching crews, or immediately creating a new gang after leaving an existing one.</li>
+        <li>Leaving a gang triggers a mandatory 30-day cooldown before joining or forming another crew (Staff may extend cooldowns if abused).</li>
+        <li><strong>Retaliation Window:</strong> Your former gang has a 72-hour retaliation window following your departure for storyline closure.</li>
+      </ul>
+      <h3>2.3 Recording &amp; POV Requirements</h3>
+      <ul>
+        <li>All submitted rulebreak or conflict clips must be at least 2 minutes long with clear audio and full situational context.</li>
+        <li>Submissions lacking proper POV will be automatically rejected.</li>
+      </ul>
+    </section>
+
+    <section id="ch3" class="rule-section">
+      <span class="ch-label">Chapter 03</span>
+      <h2>Beef, Conflict &amp; Hostile RP</h2>
+      <h3>3.0 What Counts as a Beef</h3>
+      <ul>
+        <li>Every gang beef must originate from a legitimate, story-driven cause—not petty insults or minor bumps.</li>
+        <li>Maximum duration is 5 days unless formally extended by The Syndicate Command.</li>
+      </ul>
+      <h3>3.1 24-Hour Momentum Rule</h3>
+      <ul>
+        <li>Active beef requires active engagement. Deliberately dodging or avoiding conflict for 24 hours results in an automatic gang strike.</li>
+      </ul>
+      <h3>3.2 Robbing Rules</h3>
+      <ul>
+        <li>During an official beef, only illegal items may be robbed from opposing gang members.</li>
+        <li>Fake or unofficial gangs operating without approval may be robbed freely.</li>
+      </ul>
+      <h3>3.3 Ticket Discipline</h3>
+      <ul>
+        <li>No petty tickets and no emotional or retaliation tickets. Any ticket filed out of salt or spite will be dismissed instantly.</li>
+      </ul>
+      <h3>3.4 Multiple Beefs</h3>
+      <ul>
+        <li>Engaging in multiple simultaneous beefs is allowed provided your gang's active storyline genuinely supports it.</li>
+      </ul>
+    </section>
+
+    <section id="ch4" class="rule-section">
+      <span class="ch-label">Chapter 04</span>
+      <h2>Combat Rules</h2>
+      <h3>4.0 The Six-Man Rule</h3>
+      <ul>
+        <li>A maximum of 6 members per side is permitted in active combat scenarios.</li>
+        <li><strong>No Replacements:</strong> If 2 members go down during a fight, the remaining 4 must finish the engagement—no substitutes may tag in.</li>
+      </ul>
+      <h3>4.1 No Combat Medics</h3>
+      <ul>
+        <li>Extra gang members outside the 6-man squad may NOT enter an active slide/combat area to rescue, revive, or extract downed members.</li>
+      </ul>
+      <h3>4.2 Hand-Holding</h3>
+      <ul>
+        <li>Gangs may share intelligence and information, but mixed-gang combat teams do NOT bypass the 6-man limit.</li>
+      </ul>
+      <h3>4.3 Vehicle Rules</h3>
+      <ul>
+        <li>Maximum of 3 vehicles per side in an active fight.</li>
+        <li>Strictly prohibited: Death-ramming, vehicle torpedoing, or using unrealistic vehicle blockers.</li>
+      </ul>
+      <h3>4.4 Initiation</h3>
+      <ul>
+        <li>Verbal or direct initiation is mandatory before opening fire, unless an active official beef is underway and both crews are clearly aware of the conflict.</li>
+      </ul>
+      <h3>4.5 Green Light Contracts</h3>
+      <ul>
+        <li>A Green Light Contract converts an active beef into ON-SIGHT engagement and must be mutually agreed upon by both gangs.</li>
+      </ul>
+    </section>
+
+    <section id="ch5" class="rule-section">
+      <span class="ch-label">Chapter 05</span>
+      <h2>Conduct &amp; Toxicity</h2>
+      <h3>5.0 Zero-Tolerance Toxicity</h3>
+      <ul>
+        <li>Out-of-Character (OOC) toxicity carries an immediate 72-hour ban plus a gang strike.</li>
+        <li>This covers toxic Direct Messages (DMs), Discord instigation, and excessive in-game OOC trash talk.</li>
+      </ul>
+      <h3>5.1 Slide Cooldown Timers</h3>
+      <ul>
+        <li>A mandatory 30-minute cooldown applies between slides/fights (the timer begins after 5 minutes of combat inactivity).</li>
+        <li>No baiting, circling, or provoking the opposing crew while a cooldown timer is active.</li>
+      </ul>
+    </section>
+
+    <section id="ch6" class="rule-section">
+      <span class="ch-label">Chapter 06</span>
+      <h2>Territory, Clothing &amp; Identification</h2>
+      <h3>6.0 Territory Rules</h3>
+      <ul>
+        <li>All gang territories must be officially approved by Gang Management.</li>
+        <li>A standard territory covers 4 postals, and the entire approved turf functions as a defendable castle.</li>
+      </ul>
+      <h3>6.1 Clothing &amp; Visual Identification</h3>
+      <ul>
+        <li>Gangs must remain clearly identifiable through signature colors, masks, vests, chains, or approved custom clothing.</li>
+        <li>Official gang attire must be worn during all active conflicts.</li>
+      </ul>
+    </section>
+
+    <section id="ch7" class="rule-section">
+      <span class="ch-label">Chapter 07</span>
+      <h2>Gang War Rules</h2>
+      <h3>7.0 War Requirements</h3>
+      <ul>
+        <li>Formal pre-approval is not required, but an official War Ticket must be opened before commencing war.</li>
+        <li>Participants must wear gang colors 24/7 and operate color-coded war vehicles for the duration of the war.</li>
+        <li>Both illegal items and cash may be robbed during active gang wars.</li>
+      </ul>
+      <h3>7.1 War Cooldowns</h3>
+      <ul>
+        <li>36 hours cooldown before declaring war on a new gang.</li>
+        <li>18 hours cooldown before re-warring the same gang.</li>
+      </ul>
+      <h3>7.2 War Combat Rules</h3>
+      <ul>
+        <li><strong>15-Minute Push Window:</strong> Attackers have a 15-minute window to push following initial engagement.</li>
+        <li>War terms are strictly enforced In-Character (IC); breaking agreed terms results in an automatic L.</li>
+        <li>Strictly prohibited: OOC toxicity, unnecessary mag-dumping, hospital camping, or dragging out endless wars.</li>
+      </ul>
+      <h3>7.3 Alliances</h3>
+      <ul>
+        <li>No tied flags and no joint combat teaming during wars. Only business-to-business deals (such as buying guns or supplies) are permitted.</li>
+      </ul>
+      <h3>7.4 Third-Party Rule</h3>
+      <ul>
+        <li>If two gangs are actively fighting over an objective, a third gang cannot intervene to steal that objective.</li>
+      </ul>
+      <h3>7.5 Alts &amp; Character Integrity</h3>
+      <ul>
+        <li>Players are limited to one gang-affiliated character.</li>
+        <li>Alternate characters (alts) cannot be used in gang wars, and reviving old alts with 'magical memory' of past conflicts is strictly forbidden.</li>
+      </ul>
+      <h3>7.6 PD Involvement</h3>
+      <ul>
+        <li>PD will only involve after drop fight finishes.</li>
+        <li>Teaming up against PD is strictly prohibited under any circumstances.</li>
+        <li>10 PD officers will respond to a gang situation.</li>
+      </ul>
+    </section>
+
+    <section id="ch8" class="rule-section">
+      <span class="ch-label">Chapter 08</span>
+      <h2>Turf Rules</h2>
+      <h3>8.0 Restricted Zones &amp; Lore Turf</h3>
+      <ul>
+        <li>Gangs cannot claim player-owned businesses, police stations, government buildings, or Pillbox Medical.</li>
+        <li>Lore gangs must remain strictly within their established lore turf.</li>
+      </ul>
+      <h3>8.1 Turf Fights</h3>
+      <ul>
+        <li><strong>Defenders:</strong> Unlimited numbers may defend their home turf.</li>
+        <li><strong>Attackers:</strong> If attackers retreat and leave the block, defenders may actively chase them down.</li>
+        <li><strong>Finishing the Job:</strong> Pursuing/finishing off retreating attackers outside the block is capped at a 5-member limit.</li>
+      </ul>
+    </section>
+
+    <section id="ch9" class="rule-section">
+      <span class="ch-label">Chapter 09</span>
+      <h2>Final Expectations</h2>
+      <ul>
+        <li>Gang RP must always remain story-first, reasonable, and never petty. An accidental vehicle bump does not justify a war.</li>
+        <li>Cheating, exploiting, or third-party software results in an instant permanent ban.</li>
+      </ul>
+    </section>
+
+    <section id="ch10" class="rule-section">
+      <span class="ch-label">Chapter 10</span>
+      <h2>Initiation (Non-War Conflict)</h2>
+      <ul>
+        <li>Valid non-war initiation includes a direct phone call/text, face-to-face confrontation, or a clear third-party message.</li>
+        <li>Spamming 'XYZK' in chat or voice is NOT valid initiation.</li>
+      </ul>
+    </section>
+
+    <section id="ch11" class="rule-section">
+      <span class="ch-label">Chapter 11</span>
+      <h2>Recording Rules</h2>
+      <ul>
+        <li>All combat participants must record full fights and full pushes—not just isolated kill clips.</li>
+        <li>Failure to produce full POV when requested by Staff results in a 2-week ban.</li>
+      </ul>
+    </section>
+
+    <section id="ch12" class="rule-section danger-zone">
+      <span class="ch-label">Chapter 12 • Final Sanction</span>
+      <h2>Disbandment</h2>
+      <p><strong>The Syndicate's Last Resort:</strong> Gangs face permanent disbandment if they commit severe server rulebreaks, repeatedly violate gang regulations, or actively harm overall server health. Disbandment is The Syndicate Command's final sanction.</p>
+    </section>
+
+    <section id="appendix" class="rule-section">
+      <span class="ch-label">Appendix</span>
+      <h2>Quick-Reference Rule Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule Category</th>
+              <th>Key Limit / Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gang Formation</strong></td>
+              <td>OG + 6 active members for 30 days via Gang Application</td>
+            </tr>
+            <tr>
+              <td><strong>Official Roster Cap</strong></td>
+              <td>Max 15 made members (notify Management at 8 members)</td>
+            </tr>
+            <tr>
+              <td><strong>New Player / Leave Cooldowns</strong></td>
+              <td>14 days for new/unbanned players; 30 days after leaving a gang (72h retaliation window)</td>
+            </tr>
+            <tr>
+              <td><strong>Beef Duration &amp; Momentum</strong></td>
+              <td>Max 5 days; 24-hour conflict momentum required (avoiding = strike)</td>
+            </tr>
+            <tr>
+              <td><strong>Active Combat Limits</strong></td>
+              <td>Max 6 members per side (no replacements) &amp; max 3 vehicles</td>
+            </tr>
+            <tr>
+              <td><strong>Slide Cooldown</strong></td>
+              <td>30 minutes between slides (starts after 5 mins inactivity)</td>
+            </tr>
+            <tr>
+              <td><strong>Standard Turf Size</strong></td>
+              <td>4 postals (unlimited defenders on home turf; 5-man chase cap)</td>
+            </tr>
+            <tr>
+              <td><strong>War Cooldowns &amp; Push</strong></td>
+              <td>3.6h new war / 18h re-war; 15-minute push window</td>
+            </tr>
+            <tr>
+              <td><strong>POV &amp; Toxicity Penalties</strong></td>
+              <td>2+ min context clips; No POV = 2-week ban; OOC toxicity = 72h ban + strike</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <img src="logo.jpg" alt="Gorkhali Roleplay Logo" class="footer-logo">
+      <div>GORKHALI RP • THE SYNDICATE CODEX • ALL STREETS GOVERNED BY SYNDICATE COMMAND</div>
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('ruleSearch');
+    const sections = document.querySelectorAll('.rule-section');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', () => {
+      const term = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      sections.forEach(sec => {
+        const match = sec.textContent.toLowerCase().includes(term);
+        sec.style.display = match ? 'block' : 'none';
+        if (match) visibleCount++;
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
